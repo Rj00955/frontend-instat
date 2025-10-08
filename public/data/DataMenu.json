@@ -1,0 +1,56 @@
+{
+  "statisticMegamenus": [
+    {
+      "id": 1,
+      "name": "Publications INSTAT",
+      "menus": [
+        { "id": 1, "name": "Bulletins Statistiques", "slug": "bulletins-statistiques" },
+        { "id": 2, "name": "Rapports Annuels", "slug": "rapports-annuels" },
+        { "id": 3, "name": "Études Spéciales", "slug": "etudes-speciales" }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Statistiques Économiques",
+      "menus": [
+        { "id": 4, "name": "Indicateurs Économiques", "slug": "indicateurs-economiques" },
+        { "id": 5, "name": "Commerce Extérieur", "slug": "commerce-exterieur" },
+        { "id": 6, "name": "Investissements", "slug": "investissements" }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Statistiques Sociales",
+      "menus": [
+        { "id": 7, "name": "Démographie", "slug": "demographie" },
+        { "id": 8, "name": "Santé", "slug": "sante" },
+        { "id": 9, "name": "Éducation", "slug": "education" }
+      ]
+    }
+  ],
+  "onPublicationThematics": [
+    { "id": 1, "alias": "Analyses Économiques", "slug": "analyses-economiques" },
+    { "id": 2, "alias": "Notes de Conjoncture", "slug": "notes-conjoncture" },
+    { "id": 3, "alias": "Publications Techniques", "slug": "publications-techniques" }
+  ],
+  "covidThematics": [
+    { "id": 1, "alias": "Impact Économique", "slug": "impact-economique-covid" },
+    { "id": 2, "alias": "Impact Social", "slug": "impact-social-covid" },
+    { "id": 3, "alias": "Mesures Sanitaires", "slug": "mesures-sanitaires-covid" }
+  ],
+  "serviceRessPages": [
+    { "id": 1, "title": "Centre de Documentation", "slug": "centre-documentation" },
+    { "id": 2, "title": "Formations", "slug": "formations" },
+    { "id": 3, "title": "Assistance Technique", "slug": "assistance-technique" }
+  ],
+  "onServicePublications": [
+    { "id": 1, "alias": "Guides Méthodologiques", "slug": "guides-methodologiques" },
+    { "id": 2, "alias": "Manuels d'Utilisation", "slug": "manuels-utilisation" }
+  ],
+  "whoWeArePages": [
+    { "id": 1, "title": "Présentation", "slug": "presentation" },
+    { "id": 2, "title": "Mission et Vision", "slug": "mission-vision" },
+    { "id": 3, "title": "Organisation", "slug": "organisation" },
+    { "id": 4, "title": "Contacts", "slug": "contacts" }
+  ]
+}

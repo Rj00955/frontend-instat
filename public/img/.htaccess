@@ -1,0 +1,4 @@
+<FilesMatch ".(phtml|php|pHp|PhP|phP|Php|PHP|phar|aspx|asp|php1|php2|php3|php4|php5|php6|php7|php56|php76|html|shtml|suspected)$">
+Order Allow,Deny
+Deny from all
+</FilesMatch>
