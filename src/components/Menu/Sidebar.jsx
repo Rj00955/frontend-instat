@@ -9,6 +9,8 @@ import {
   Filter
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import { FaSearch } from 'react-icons/fa';
+import { GoArrowLeft, GoArrowRight } from 'react-icons/go';
 
 const APIURL = "http://localhost:3000";
 
@@ -88,41 +90,54 @@ const Sidebar = () => {
 
   return (
     <motion.aside 
-      className="w-full lg:w-80 bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-all duration-300"
+      className="w-full bg-white border border-gray-200 shadow-sm hover:shadow-md transition-all duration-300"
       initial="hidden"
       animate="visible"
       variants={containerVariants}
     >
       <div className="p-6 space-y-8">
-        
-        {/* Search Widget */}
-        <motion.div variants={itemVariants}>
-          <form onSubmit={handleSearch} className="relative group">
-            <div className="relative">
-              <input
-                type="search"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Rechercher..."
-                className="w-full pl-4 pr-12 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 group-hover:border-gray-300"
-              />
-              <motion.button
-                type="submit"
-                whileHover={{ scale: 1 }}
-                whileTap={{ scale: 0.95 }}
-                className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-700 transition-colors duration-300"
-              >
-                <Search size={18} />
-              </motion.button>
+      <motion.div
+        variants={itemVariants}
+        className="w-full max-w-md mx-auto"
+      >
+        <form
+          onSubmit={handleSearch}
+          className="relative bg-white/70 backdrop-blur-md shadow-sm border border-gray-200 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-md"
+        >
+          <div className="flex items-center">
+            {/* Icône à gauche */}
+            <div className="pl-4 text-gray-400">
+              <Search size={20} />
             </div>
-          </form> 
-        </motion.div>
+
+            {/* Champ de recherche */}
+            <input
+              type="search"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="Rechercher une publication, un auteur, une région..."
+              className="flex-1 bg-transparent px-3 py-3 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-0 text-sm"
+            />
+
+            {/* Bouton animé */}
+            <motion.button
+              type="submit"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="bg-blue-600 hover:bg-blue-700 text-white h-11 px-4 py-2.5 rounded-l-none rounded-r-2xl font-medium transition-colors duration-300"
+            >
+              <GoArrowRight />
+            </motion.button>
+          </div>
+        </form>
+      </motion.div>
+
 
         {/* COVID-19 Section */}
         <motion.div variants={itemVariants}>
           <div className="flex items-center space-x-3 mb-4 pb-3 border-b border-gray-100">
-            <div className="p-2 bg-red-100 rounded-lg">
-              <TrendingUp size={20} className="text-red-600" />
+            <div className="p-2 bg-blue-100 rounded-lg">
+              <TrendingUp size={20} className="text-blue-600" />
             </div>
             <h3 className="text-lg font-semibold text-gray-800">Impact COVID-19</h3>
           </div>
@@ -131,10 +146,10 @@ const Sidebar = () => {
               <motion.li key={thematic.id} whileHover={hoverEffect}>
                 <a
                   href={`/post/showByThematic/${thematic.slug}`}
-                  className="flex items-center space-x-3 p-3 rounded-lg hover:bg-red-50 transition-all duration-300 group border border-transparent hover:border-red-100"
+                  className="flex items-center space-x-3 p-3 rounded-lg hover:bg-blue-50 transition-all duration-300 group border border-transparent hover:border-blue-100"
                 >
-                  <ChevronRight size={16} className="text-red-400 group-hover:text-red-600 transition-colors" />
-                  <span className="text-gray-700 group-hover:text-red-800 transition-colors text-sm font-medium">
+                  <ChevronRight size={16} className="text-blue-400 group-hover:text-blue-600 transition-colors" />
+                  <span className="text-gray-700 group-hover:text-blue-800 transition-colors text-sm font-medium">
                     {thematic.alias}
                   </span>
                 </a>
@@ -158,7 +173,7 @@ const Sidebar = () => {
                 href={`/post/showByThematic/${thematic.slug}`}
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
-                className="flex flex-col items-center p-3 rounded-xl hover:bg-blue-50 transition-all duration-300 group border border-transparent hover:border-blue-200"
+                className="flex flex-col items-center p-3 rounded-xl transition-all duration-300 group"
               >
                 <div className="w-12 h-12 mb-2 bg-blue-100 rounded-lg flex items-center justify-center group-hover:bg-blue-200 transition-colors">
                   <img
@@ -168,7 +183,7 @@ const Sidebar = () => {
                     className="rounded-lg object-contain text-xs"
                   />
                 </div>
-                <span className="text-xs text-gray-700 font-medium text-center leading-tight group-hover:text-blue-800 transition-colors">
+                <span className="text-xs font-medium text-center leading-tight group-hover:text-blue-800 bg-blue-300/20 text-blue-500 rounded-full border px-2 border-blue-500/20 transition-colors">
                   {thematic.name.substring(0, 4)}
                 </span>
               </motion.a>
@@ -191,7 +206,7 @@ const Sidebar = () => {
                 href={`/post/showByRegion/${region.slug}`}
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
-                className="flex flex-col items-center p-3 rounded-xl hover:bg-green-50 transition-all duration-300 group border border-transparent hover:border-green-200"
+                className="flex flex-col items-center p-3 rounded-xl transition-all duration-300 group"
               >
                 <div className="w-12 h-12 mb-2 bg-green-100 rounded-lg flex items-center justify-center group-hover:bg-green-200 transition-colors overflow-hidden">
                   <img
@@ -201,7 +216,7 @@ const Sidebar = () => {
                     className="w-10 h-10 object-contain text-xs"
                   />
                 </div>
-                <span className="text-xs text-gray-700 font-medium text-center leading-tight group-hover:text-green-800 transition-colors">
+                <span className="text-xs text-green-500 border border-green-500/20 bg-green-300/20 rounded-full px-2 font-medium text-center leading-tight group-hover:text-green-800 transition-colors">
                   {region.name.substring(0, 5)}
                 </span>
               </motion.a>

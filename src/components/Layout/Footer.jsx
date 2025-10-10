@@ -60,7 +60,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-gray-900 text-white border-t border-gray-700">
+    <footer className="bg-gray-900 text-white">
       {/* Header Section - Full Width */}
       <motion.div 
         className="w-full bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 border-b border-gray-600/30"
@@ -73,11 +73,11 @@ const Footer = () => {
           <div className="flex flex-col lg:flex-row items-center justify-between space-y-6 lg:space-y-0">
             {/* Logo and Slogan */}
             <motion.div 
-              className="flex items-center space-x-6"
+              className="flex items-center space-x-6 flex-col md:flex-row"
               whileHover={{ scale: 1.02 }}
               transition={{ type: "spring", stiffness: 300 }}
             >
-              <div className="bg-white/10 p-4 rounded-2xl backdrop-blur-sm border border-white/20">
+              <div className="bg-white/10 p-4 rounded-2xl backdrop-blur-sm border border-white/20 mb-5 md:mb-0">
                 <img 
                   src="/images/main/logo/instat-logo_147.png" 
                   alt="INSTAT Logo" 
