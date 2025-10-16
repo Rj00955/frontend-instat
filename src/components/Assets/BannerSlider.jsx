@@ -278,7 +278,7 @@ const BannerSlider = () => {
         </>
       )}
 
-      {/* Élément décoratif flottant */}
+      {/* Élément décoratif flottant
       <motion.div
         className="absolute top-8 right-8 z-0"
         animate={{
@@ -294,7 +294,7 @@ const BannerSlider = () => {
         <div className={`w-12 h-12 ${glassEffect} rounded-2xl flex items-center justify-center backdrop-blur-lg`}>
           <Sparkles className="w-6 h-6 text-white/80" />
         </div>
-      </motion.div>
+      </motion.div> */}
     </div>
   );
 };

@@ -223,14 +223,25 @@ const NationalPostsGrid = () => {
 
               {/* Tags */}
               <div className="flex flex-wrap gap-2 pt-4 border-t border-gray-100">
-                {post.levelName && (
+                {post.id_region && (
+                  <motion.a 
+                    href={`/region/${post.region.slug}`}
+                    whileHover={{ scale: 1.05 }}
+                    className="inline-flex items-center gap-1 bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-xs font-medium hover:bg-blue-100 transition-colors duration-300"
+                  >
+                    <Tag className="w-3 h-3" />
+                    {post.region.name}
+                  </motion.a>
+                )}
+
+                {post.level && (
                   <motion.a 
                     href={`/post/level/${post.level}`}
                     whileHover={{ scale: 1.05 }}
                     className="inline-flex items-center gap-1 bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-xs font-medium hover:bg-blue-100 transition-colors duration-300"
                   >
                     <Tag className="w-3 h-3" />
-                    {post.levelName}
+                    {post.level}
                   </motion.a>
                 )}
                 

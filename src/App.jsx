@@ -15,6 +15,7 @@ import Login from './pages/Auth/Login';
 import Register from './pages/Auth/Register';
 import Home from './pages/Home';
 import Footer from './components/Layout/Footer';
+import NationalPostsGrid from './components/Posts/NationalPostsGrid';
 
 
 function App() {
@@ -27,14 +28,12 @@ function App() {
           <main>
             <Routes>
               <Route path="/" element={<Home />} />
-              <Route path="/articles" element={<ArticleList />} />
-              <Route path="/articles/:id" element={<ArticleDetail />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
               
               <Route path="/menus" element={<Register />} />
               
-              {/* Protected Routes */}
+              {/* Protected Routes
               <Route path="/articles/create" element={
                 <PrivateRoute>
                   <CreateArticle />
@@ -44,7 +43,7 @@ function App() {
                 <PrivateRoute>
                   <EditArticle />
                 </PrivateRoute>
-              } />
+              } /> */}
             </Routes>
           </main>
           <Footer />
