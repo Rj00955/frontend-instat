@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
@@ -16,6 +17,7 @@ import Register from './pages/Auth/Register';
 import Home from './pages/Home';
 import Footer from './components/Layout/Footer';
 import NationalPostsGrid from './components/Posts/NationalPostsGrid';
+import MenuPage from './components/Assets/MenuPage';
 
 
 function App() {
@@ -32,7 +34,9 @@ function App() {
               <Route path="/register" element={<Register />} />
               
               <Route path="/menus" element={<Register />} />
+
               
+              <Route path="/statistics/:slug" element={<MenuPage />} />
               {/* Protected Routes
               <Route path="/articles/create" element={
                 <PrivateRoute>
