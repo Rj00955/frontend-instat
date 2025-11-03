@@ -11,6 +11,9 @@
   },
   "dependencies": {
     "@amcharts/amcharts4": "^4.10.40",
+    "@amcharts/amcharts4-geodata": "^4.1.31",
+    "@amcharts/amcharts5": "^5.14.3",
+    "@amcharts/amcharts5-geodata": "^5.1.5",
     "axios": "^1.12.2",
     "framer-motion": "^12.23.21",
     "lucide-react": "^0.544.0",

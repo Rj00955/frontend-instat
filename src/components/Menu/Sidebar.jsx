@@ -145,7 +145,7 @@ const Sidebar = () => {
             {sidebarData.covid_thematics?.map((thematic, index) => (
               <motion.li key={thematic.id} whileHover={hoverEffect}>
                 <a
-                  href={`/post/showByThematic/${thematic.slug}`}
+                  href={`/thematique/${thematic.slug}`}
                   className="flex items-center space-x-3 p-3 rounded-lg hover:bg-blue-50 transition-all duration-300 group border border-transparent hover:border-blue-100"
                 >
                   <ChevronRight size={16} className="text-blue-400 group-hover:text-blue-600 transition-colors" />
@@ -170,7 +170,7 @@ const Sidebar = () => {
             {sidebarData.thematics?.map((thematic) => (
               <motion.a
                 key={thematic.id}
-                href={`/post/showByThematic/${thematic.slug}`}
+                href={`/thematique/${thematic.slug}`}
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
                 className="flex flex-col items-center p-3 rounded-xl transition-all duration-300 group"
@@ -203,7 +203,7 @@ const Sidebar = () => {
             {sidebarData.regions?.map((region) => (
               <motion.a
                 key={region.id}
-                href={`/post/showByRegion/${region.slug}`}
+                href={`/region/${region.slug}`}
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
                 className="flex flex-col items-center p-3 rounded-xl transition-all duration-300 group"

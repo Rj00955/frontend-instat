@@ -391,7 +391,7 @@ const MenuNavBar = () => {
                       transition={{ type: "spring", stiffness: 400, damping: 17 }}
                     >
                       <button
-                        onClick={() => handleSubmenuItemClick(`/statistics/${menu.slug}`, 'publications-statistics')}
+                        onClick={() => handleSubmenuItemClick(`/statistiques/${menu.slug}`, 'publications-statistics')}
                         className="block w-full text-left py-2 px-3 text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all duration-200 font-medium"
                       >
                         {menu.name}
@@ -406,7 +406,7 @@ const MenuNavBar = () => {
                         transition={{ type: "spring", stiffness: 400, damping: 17 }}
                       >
                         <button
-                          onClick={() => handleSubmenuItemClick(`/post/thematic/${thematic.slug}`, 'publications-statistics')}
+                          onClick={() => handleSubmenuItemClick(`/thematique/${thematic.slug}`, 'publications-statistics')}
                           className="block w-full text-left py-2 px-3 text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all duration-200 font-medium"
                         >
                           {thematic.alias}
@@ -434,7 +434,7 @@ const MenuNavBar = () => {
                   transition={{ type: "spring", stiffness: 400, damping: 17 }}
                 >
                   <button
-                    onClick={() => handleSubmenuItemClick("/databases/nipc", 'publications-statistics')}
+                    onClick={() => handleSubmenuItemClick("/statistiques/bases-de-donnees/nipc", 'publications-statistics')}
                     className="block w-full text-left py-2 px-3 text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all duration-200 font-medium"
                   >
                     Indice des Prix à la Consommation (IPC)
@@ -445,7 +445,7 @@ const MenuNavBar = () => {
                   transition={{ type: "spring", stiffness: 400, damping: 17 }}
                 >
                   <button
-                    onClick={() => handleSubmenuItemClick("/databases/accounts", 'publications-statistics')}
+                    onClick={() => handleSubmenuItemClick("/statistiques/bases-de-donnees/nipc/accounts", 'publications-statistics')}
                     className="block w-full text-left py-2 px-3 text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all duration-200 font-medium"
                   >
                     Comptes nationaux
@@ -472,7 +472,7 @@ const MenuNavBar = () => {
                     transition={{ type: "spring", stiffness: 400, damping: 17 }}
                   >
                     <button
-                      onClick={() => handleSubmenuItemClick(`/post/thematic/${thematic.slug}`, 'publications-statistics')}
+                      onClick={() => handleSubmenuItemClick(`/thematique/${thematic.slug}`, 'publications-statistics')}
                       className="block w-full text-left py-2 px-3 text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all duration-200 font-medium"
                     >
                       {thematic.alias}
@@ -590,7 +590,7 @@ const MenuNavBar = () => {
                 menuData.onPublicationThematics.map((thematic) => (
                   <button
                     key={thematic.id}
-                    onClick={() => handleSubmenuItemClick(`/post/thematic/${thematic.slug}`, 'publications-statistics')}
+                    onClick={() => handleSubmenuItemClick(`/thematique/${thematic.slug}`, 'publications-statistics')}
                     className="flex items-center space-x-3 w-full py-3 px-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all duration-200"
                   >
                     <div className="text-left">
@@ -610,7 +610,8 @@ const MenuNavBar = () => {
           </h4>
           <div className="space-y-1">
             <button
-              onClick={() => handleSubmenuItemClick("/databases/nipc", 'publications-statistics')}
+
+              onClick={() => handleSubmenuItemClick("/statistiques/bases-de-donnees/nipc", 'publications-statistics')}
               className="flex items-center space-x-3 w-full py-3 px-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all duration-200"
             >
               <div className="text-left">
@@ -637,7 +638,7 @@ const MenuNavBar = () => {
             {menuData.covidThematics.map((thematic) => (
               <button
                 key={thematic.id}
-                onClick={() => handleSubmenuItemClick(`/post/thematic/${thematic.slug}`, 'publications-statistics')}
+                onClick={() => handleSubmenuItemClick(`/thematique/${thematic.slug}`, 'publications-statistics')}
                 className="flex items-center space-x-3 w-full py-3 px-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all duration-200"
               >
                 <div className="text-left">

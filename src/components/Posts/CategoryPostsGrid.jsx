@@ -5,7 +5,7 @@ import api from '../../services/api';
 
 const APIURL = "http://localhost:8000"
 
-const CategoryPostsGrid = () => {
+const CategoryPostsGrid = ( { slug } ) => {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -13,18 +13,22 @@ const CategoryPostsGrid = () => {
 
   useEffect(() => {
     fetchPosts();
+    console.log(posts);
+    
   }, []);
 
   const fetchPosts = async () => {
     try {
       setLoading(true);
       setError(null);
-      const response = await api.get('/publication');
-      const data = response.data.data.regionalPosts;
+      console.log(slug);
+      
+      const response = await api.get(`/thematique/${slug}`);
+      const data = response.data.data.posts.data;
       console.log(data);
       
-      setPosts(data);
-    } catch (err) {
+      setPosts(data );
+    } catch (error) {
       console.error('Erreur lors du chargement des posts:', err);
       setError('Impossible de charger les articles. Veuillez réessayer.');
     } finally {
@@ -223,7 +227,7 @@ const CategoryPostsGrid = () => {
 
               {/* Tags */}
               <div className="flex flex-wrap gap-2 pt-4 border-t border-gray-100">
-                {post.id_region && (
+                {post.id_regionD && (
                   <motion.a 
                     href={`/region/${post.region.slug}`}
                     whileHover={{ scale: 1.05 }}
