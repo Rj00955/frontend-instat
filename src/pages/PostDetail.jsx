@@ -6,6 +6,8 @@ import api from '../services/api';
 import SimilarPosts from './SimilarPosts';
 import Sidebar from '../components/Menu/Sidebar';
 
+const API_URL = "http://localhost:8000";
+
 const PostDetail = () => {
   const { slug } = useParams();
   const [post, setPost] = useState(null);
@@ -21,19 +23,15 @@ const PostDetail = () => {
 
   const fetchPost = async () => {
     try {
-      setLoading(true);
-      setError(null);
-      const response = await api.get(`/post/${slug}`);
-      
-      if (response.data.success) {
+        setLoading(true);
+        setError(null);
+        const response = await api.get(`/post/${slug}`);
         const data = response.data.data;
+        
         setPost(data.post);
         setSimilarPosts(data.similarPosts || []);
         setPostFiles(data.postFiles || []);
         setSimilarTitle(data.similar_title || 'Articles similaires');
-      } else {
-        setError(response.data.message || 'Article non trouvé');
-      }
     } catch (err) {
       console.error('Erreur lors du chargement de l\'article:', err);
       setError('Impossible de charger l\'article. Veuillez réessayer.');
@@ -75,14 +73,10 @@ const PostDetail = () => {
 
   if (loading) {
     return (
-      <div className="g-py-30 g-py-lg-80">
-        <div className="container container-lg">
-          <div className="text-center py-20">
-            <div className="spinner-border text-blue-600" role="status">
-              <span className="sr-only">Chargement...</span>
-            </div>
-            <p className="text-gray-600 mt-4">Chargement de l'article...</p>
-          </div>
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+          <p className="text-gray-600 mt-4 text-lg">Chargement de l'article...</p>
         </div>
       </div>
     );
@@ -90,18 +84,22 @@ const PostDetail = () => {
 
   if (error || !post) {
     return (
-      <div className="g-py-30 g-py-lg-80">
-        <div className="container container-lg">
-          <div className="text-center py-20">
-            <div className="bg-red-50 border border-red-200 rounded-lg p-6 max-w-md mx-auto">
-              <p className="text-red-600 mb-4">{error || 'Article non trouvé'}</p>
-              <Link
-                to="/"
-                className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition-colors duration-300"
-              >
-                Retour à l'accueil
-              </Link>
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center">
+        <div className="text-center max-w-md mx-auto">
+          <div className="bg-red-50 border border-red-200 rounded-xl p-8 shadow-sm">
+            <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg className="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
+              </svg>
             </div>
+            <p className="text-red-600 mb-6 text-lg">{error || 'Article non trouvé'}</p>
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg transition-all duration-300 hover:shadow-lg"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Retour à l'accueil
+            </Link>
           </div>
         </div>
       </div>
@@ -109,23 +107,24 @@ const PostDetail = () => {
   }
 
   return (
-    <div className="g-py-30 g-py-lg-80">
-      <div className="container container-lg">
-        <div className="row justify-content-center g-px-10 g-px-lg-0">
-          {/* Principal Content */}
-          <div className="post-container col-sm-10 col-md-8 col-lg-9 g-mb-50 g-mb-lg-0">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex flex-col">
+      {/* Contenu principal avec sidebar */}
+      <div className="grid grid-cols-1 lg:grid-cols-4 flex-1">
+        {/* Contenu de l'article */}
+        <div className="lg:col-span-3 overflow-y-auto">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             {/* Back Button */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
-              className="mb-6"
+              className="mb-8"
             >
               <Link
                 to="/"
-                className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 transition-colors duration-300"
+                className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 transition-all duration-300 group"
               >
-                <ArrowLeft className="w-4 h-4" />
-                <span>Retour à l'accueil</span>
+                <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+                <span className="font-medium">Retour à l'accueil</span>
               </Link>
             </motion.div>
 
@@ -134,29 +133,32 @@ const PostDetail = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="blog-post g-mb-30"
+              className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden"
             >
-              {/* Blog Post Header */}
-              <div className="blog-post-header g-mb-20">
-                {/* Featured Image */}
-                {post.image && (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 1.05 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.8 }}
-                    className="g-h300 g-lg-h400 bg-cover g-mb-20 img-w90 rounded-xl overflow-hidden shadow-lg"
-                    style={{
-                      backgroundImage: `url(/images/main/full_size/${post.image})`
-                    }}
+              {/* Featured Image */}
+              {post.image && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 1.05 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.8 }}
+                  className="relative h-64 sm:h-80 lg:h-96 w-full overflow-hidden"
+                >
+                  <img
+                    src={`${API_URL}/images/main/full_size/${post.image}`}
+                    alt={post.title}
+                    className="w-full h-full object-cover"
                   />
-                )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                </motion.div>
+              )}
 
+              <div className="p-6 sm:p-8">
                 {/* Title */}
                 <motion.h1
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2 }}
-                  className="title font-weight-semibold g-mb-15 text-3xl lg:text-4xl text-gray-900 leading-tight"
+                  className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 leading-tight mb-6"
                 >
                   {post.title}
                 </motion.h1>
@@ -166,89 +168,87 @@ const PostDetail = () => {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.3 }}
-                  className="d-flex align-items-center g-py-10 g-border-y g-border-gray-lighten-3"
+                  className="flex items-center gap-4 py-4 border-y border-gray-100 mb-6"
                 >
-                  <div className="g-pr-15 flex items-center gap-2">
+                  <div className="flex items-center gap-2 text-gray-600">
                     <Calendar className="w-4 h-4 text-blue-600" />
-                    <p className="g-font-size-14 g-text-primary text-gray-600">
-                      {post.datePublication}
-                    </p>
+                    <span className="text-sm font-medium">{post.datePublication}</span>
                   </div>
                 </motion.div>
-              </div>
-              {/* END Blog Post Header */}
 
-              {/* Blog Post Body */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.4 }}
-                className="blog-post-body g-mb-50 prose prose-lg max-w-none"
-              >
-                <div 
-                  className="text-gray-700 leading-relaxed"
-                  dangerouslySetInnerHTML={{ __html: post.body }}
-                />
-              </motion.div>
-              {/* END Blog Post Body */}
-
-              {/* Downloadable Documents */}
-              {postFiles.length > 0 && (
+                {/* Blog Post Body */}
                 <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.5 }}
-                  className="g-mb-20 bg-gray-50 rounded-lg p-6"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.4 }}
+                  className="prose prose-lg max-w-none prose-headings:text-gray-900 prose-p:text-gray-700 prose-li:text-gray-700 prose-strong:text-gray-900 prose-a:text-blue-600 hover:prose-a:text-blue-700 mb-8"
                 >
-                  <p className="text-uppercase font-weight-semibold text-gray-800 mb-4">
-                    Document(s) téléchargeable(s):
-                  </p>
-                  <div className="space-y-3">
-                    {postFiles.map((postFile, index) => (
-                      <motion.div
-                        key={index}
-                        initial={{ opacity: 0, x: -10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.6 + index * 0.1 }}
-                        className="flex items-center gap-3 g-py-2 hover:bg-white rounded-lg p-3 transition-colors duration-200"
-                      >
-                        <img
-                          src={`/img/icon/${getFileLogo(postFile.file)}`}
-                          className="picto-thumb w-6 h-6"
-                          alt="File type"
-                        />
-                        <a
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          href={`/documents/upload/main/${postFile.file}`}
-                          className="text-blue-600 hover:text-blue-700 flex items-center gap-2 transition-colors duration-200"
-                        >
-                          <span className="flex-1">
-                            {postFile.file} ({formatFileSize(postFile.size)})
-                          </span>
-                          <Download className="w-4 h-4" />
-                        </a>
-                      </motion.div>
-                    ))}
-                  </div>
+                  <div dangerouslySetInnerHTML={{ __html: post.body }} />
                 </motion.div>
-              )}
 
-              {/* Blog Post Footer */}
-              <motion.footer
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.7 }}
-                className="blog-post-footer g-border-y g-border-gray-lighten-2 g-py-20"
-              >
-                <div className="row justify-content-between align-items-center">
-                  {/* Tags */}
-                  <div className="col-12 col-sm-auto g-mb-20 g-mb-sm-0">
+                {/* Downloadable Documents */}
+                {postFiles.length > 0 && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.5 }}
+                    className="bg-gray-50 rounded-xl p-6 mb-8 border border-gray-200"
+                  >
+                    <h3 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
+                      <Download className="w-5 h-5 text-blue-600" />
+                      Document(s) téléchargeable(s)
+                    </h3>
+                    <div className="space-y-3">
+                      {postFiles.map((postFile, index) => (
+                        <motion.div
+                          key={index}
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: 0.6 + index * 0.1 }}
+                          className="flex items-center gap-4 p-4 bg-white rounded-lg border border-gray-200 hover:border-blue-300 transition-all duration-300 hover:shadow-sm"
+                        >
+                          <img
+                            src={`/img/icon/${getFileLogo(postFile.file)}`}
+                            className="w-8 h-8"
+                            alt="File type"
+                          />
+                          <div className="flex-1 min-w-0">
+                            <p className="text-gray-900 font-medium truncate">
+                              {postFile.file}
+                            </p>
+                            <p className="text-gray-500 text-sm">
+                              {formatFileSize(postFile.size)}
+                            </p>
+                          </div>
+                          <a
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            href={`/documents/upload/main/${postFile.file}`}
+                            className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-all duration-300 hover:shadow-lg"
+                          >
+                            <Download className="w-4 h-4" />
+                            <span className="text-sm font-medium">Télécharger</span>
+                          </a>
+                        </motion.div>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+
+                {/* Blog Post Footer */}
+                <motion.footer
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.7 }}
+                  className="border-t border-gray-100 pt-6"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    {/* Tags */}
                     <div className="flex flex-wrap gap-2">
                       {post.type_post === "publication" && post.levelName && (
                         <Link
                           to={`/post/level/${post.level}`}
-                          className="inline-flex items-center gap-1 bg-blue-50 text-blue-700 px-3 py-2 rounded-full text-sm font-medium hover:bg-blue-100 transition-colors duration-300"
+                          className="inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-3 py-2 rounded-full text-sm font-medium hover:bg-blue-100 transition-all duration-300 border border-blue-100"
                         >
                           <Tag className="w-3 h-3" />
                           {post.levelName}
@@ -258,7 +258,7 @@ const PostDetail = () => {
                       {post.id_region && post.region && (
                         <Link
                           to={`/region/${post.region.slug}`}
-                          className="inline-flex items-center gap-1 bg-green-50 text-green-700 px-3 py-2 rounded-full text-sm font-medium hover:bg-green-100 transition-colors duration-300"
+                          className="inline-flex items-center gap-2 bg-green-50 text-green-700 px-3 py-2 rounded-full text-sm font-medium hover:bg-green-100 transition-all duration-300 border border-green-100"
                         >
                           <Tag className="w-3 h-3" />
                           {post.region.name}
@@ -269,25 +269,23 @@ const PostDetail = () => {
                         <Link
                           key={thematic.id || index}
                           to={`/thematique/${thematic.slug}`}
-                          className="inline-flex items-center gap-1 bg-purple-50 text-purple-700 px-3 py-2 rounded-full text-sm font-medium hover:bg-purple-100 transition-colors duration-300"
+                          className="inline-flex items-center gap-2 bg-purple-50 text-purple-700 px-3 py-2 rounded-full text-sm font-medium hover:bg-purple-100 transition-all duration-300 border border-purple-100"
                         >
                           <Tag className="w-3 h-3" />
                           {thematic.name}
                         </Link>
                       ))}
                     </div>
-                  </div>
 
-                  {/* Share Buttons */}
-                  <div className="col-12 col-sm-auto g-mt-10">
-                    <div className="d-flex align-items-center">
-                      <span className="text-uppercase g-mr-10 text-gray-600 text-sm font-medium">
+                    {/* Share Buttons */}
+                    <div className="flex items-center gap-3">
+                      <span className="text-sm font-medium text-gray-600">
                         Partager:
                       </span>
                       <div className="flex gap-2">
                         <button
                           onClick={shareOnFacebook}
-                          className="w-10 h-10 flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white rounded-full transition-colors duration-300"
+                          className="w-10 h-10 flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition-all duration-300 hover:shadow-lg transform hover:scale-105"
                           title="Partager sur Facebook"
                         >
                           <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -297,7 +295,7 @@ const PostDetail = () => {
                         
                         <button
                           onClick={shareOnTwitter}
-                          className="w-10 h-10 flex items-center justify-center bg-blue-400 hover:bg-blue-500 text-white rounded-full transition-colors duration-300"
+                          className="w-10 h-10 flex items-center justify-center bg-blue-400 hover:bg-blue-500 text-white rounded-xl transition-all duration-300 hover:shadow-lg transform hover:scale-105"
                           title="Partager sur Twitter"
                         >
                           <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -307,18 +305,15 @@ const PostDetail = () => {
                       </div>
                     </div>
                   </div>
-                </div>
-              </motion.footer>
-              {/* END Blog Post Footer */}
+                </motion.footer>
+              </div>
             </motion.article>
-            {/* END article */}
           </div>
-          {/* end Principal Content */}
+        </div>
 
-          {/* Right Sidebar */}
-          <div className="col-sm-10 col-md-4 col-lg-3">
-            <Sidebar />
-          </div>
+        {/* Sidebar */}
+        <div className="lg:border-l lg:border-gray-200 bg-gray-50/50">
+          <Sidebar />
         </div>
       </div>
 
@@ -327,6 +322,9 @@ const PostDetail = () => {
         posts={similarPosts} 
         title={similarTitle} 
       />
+
+      {/* Footer visuel */}
+      <div className="h-8 bg-gradient-to-t from-gray-800 to-gray-900 mt-auto"></div>
     </div>
   );
 };

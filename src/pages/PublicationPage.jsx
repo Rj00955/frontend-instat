@@ -3,6 +3,8 @@ import api from '../services/api';
 import Sidebar from '../components/Menu/Sidebar';
 import CategoryPublication from '../includes/CategoryPublication';
 
+const API_URL = "http://localhost:8000";
+
 function PublicationPage() {
   const [posts, setPosts] = useState([]);
   const [category, setCategory] = useState('');
@@ -57,7 +59,7 @@ function PublicationPage() {
               <h4 className="g-mb-15 title font-weight-semibold">
                 {currentCategory.picto && (
                   <img
-                    src={`/img/picto_${category}/${currentCategory.picto}`}
+                    src={`${API_URL}/img/picto_${category}/${currentCategory.picto}`}
                     alt=""
                     className="picto_instat"
                   />
