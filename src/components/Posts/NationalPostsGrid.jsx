@@ -20,7 +20,9 @@ const NationalPostsGrid = () => {
       setLoading(true);
       setError(null);
       const response = await api.get('/publication');
-      const data = response.data.data.nationalPosts;
+      console.log(response);
+      
+      const data = response.data.data.data.nationalPosts;
       console.log(data);
       
       setPosts(data);

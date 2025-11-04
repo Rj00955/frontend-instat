@@ -578,7 +578,7 @@ const MenuNavBar = () => {
               {megamenu.menus?.map((menu) => (
                 <button
                   key={menu.id}
-                  onClick={() => handleSubmenuItemClick(`/statistics/${menu.slug}`, 'publications-statistics')}
+                  onClick={() => handleSubmenuItemClick(`/statistiques/${menu.slug}`, 'publications-statistics')}
                   className="flex items-center space-x-3 w-full py-3 px-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all duration-200"
                 >
                   <div className="text-left">

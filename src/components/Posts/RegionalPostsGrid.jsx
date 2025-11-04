@@ -20,7 +20,7 @@ const RegionalPostsGrid = () => {
       setLoading(true);
       setError(null);
       const response = await api.get('/publication');
-      const data = response.data.data.regionalPosts;
+      const data = response.data.data.data.regionalPosts;
       console.log(data);
       
       setPosts(data);

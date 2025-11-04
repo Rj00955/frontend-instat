@@ -1,5 +1,5 @@
-import React, { useEffect, useState, useParams } from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
 import api from "../../services/api";
 
 const MenuPage = () => {
@@ -17,7 +17,9 @@ const MenuPage = () => {
       setLoading(true);
       setError(null);
       const response = await api.get(`/statistiques/${slug}`); // back endpoint
-      setMenuData(response.data);
+      console.log(response);
+      
+      setMenuData(response.data.data);
     } catch (err) {
       console.error("Erreur lors du chargement du menu :", err);
       setError("Impossible de charger le menu. Veuillez réessayer.");

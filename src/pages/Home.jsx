@@ -27,7 +27,7 @@ export default function Home() {
         </div>
       </div>
       <KeyNumbers />
-      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 md:max-h-[2240px]">
+      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 overflow-y-auto">
         <div className="w-full overflow-y-auto bg-slate-500/10 md:col-span-2 lg:col-span-3">
           <div className="p-2 md:p-4 lg:p-6">
             <SectionTitle title="Publications Nationales" icon={Globe2} />
